@@ -168,6 +168,61 @@ export const themes = {
     }
   },
 
+  // Obsidian Gold - matte obsidian black, charcoal glass, brushed-gold accents
+  obsidianGold: {
+    name: 'Obsidian Gold',
+    colors: {
+      // Base Colors
+      black: '#0A0A0A',
+      dark: '#141414',
+      darker: '#1A1A1A',
+      light: '#F5F5F5',
+      muted: '#888888',
+      
+      // Primary/Accent Color
+      primary: '#D4AF37',
+      primaryLight: '#E2C463',
+      primaryDark: '#B8962E',
+      primaryHover: '#C9A633',
+      
+      // Gradient Colors
+      gradientStart: '#D4AF37',
+      gradientEnd: '#B8962E',
+      
+      // Border Colors
+      borderDefault: '#1A1A1A',
+      borderHover: '#D4AF37',
+      borderFocus: '#D4AF37',
+      
+      // Button Colors
+      buttonPrimary: '#D4AF37',
+      buttonPrimaryText: '#1A1A1A',
+      buttonPrimaryHover: '#C9A633',
+      buttonSecondary: 'transparent',
+      buttonSecondaryBorder: '#D4AF37',
+      buttonSecondaryText: '#D4AF37',
+      buttonSecondaryHover: '#D4AF37',
+      buttonSecondaryHoverText: '#1A1A1A',
+      
+      // Text Colors
+      textPrimary: '#F5F5F5',
+      textSecondary: '#888888',
+      textAccent: '#D4AF37',
+      textHeading: '#F5F5F5',
+      
+      // Background Colors
+      bgPrimary: '#0A0A0A',
+      bgSecondary: '#141414',
+      bgTertiary: '#1A1A1A',
+      bgOverlay: 'rgba(0, 0, 0, 0.95)',
+      
+      // Shadow/Glow Colors
+      shadowPrimary: 'rgba(212, 175, 55, 0.3)',
+      shadowHover: 'rgba(212, 175, 55, 0.5)',
+      glowPrimary: 'rgba(212, 175, 55, 0.2)',
+    }
+  },
+
   // Theme 4: Vibrant Red - Bold and energetic
   vibrantRed: {
     name: 'Vibrant Red',
@@ -225,8 +280,8 @@ export const themes = {
 }
 
 // Active Theme - Change this to switch themes quickly!
-// Options: 'dark', 'classicProfessional', 'classicGold', 'vibrantRed'
-export const activeTheme = 'classicGold'
+// Options: 'dark', 'classicProfessional', 'classicGold', 'vibrantRed', 'obsidianGold'
+export const activeTheme = 'obsidianGold'
 
 // Export the active theme colors
 export const colors = themes[activeTheme].colors

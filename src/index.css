@@ -53,6 +53,39 @@
   }
 }
 
+@layer components {
+  /* Charcoal glassmorphism: #141414 at 60% with a soft blur */
+  .glass {
+    background-color: rgba(20, 20, 20, 0.6);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+
+  /* Services 3D stage: the photos above and below the current one fade out at the edges */
+  .stage-fade {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 14%, black 86%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, black 14%, black 86%, transparent);
+  }
+  @media (min-width: 768px) {
+    .stage-fade {
+      -webkit-mask-image: linear-gradient(to right, transparent, black 22%);
+      mask-image: linear-gradient(to right, transparent, black 22%);
+    }
+  }
+
+  /* Process 3D stage: the forearm fades out before it reaches the heading and the step text */
+  .process-fade {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 15%, black 22%, black 68%, transparent 75%);
+    mask-image: linear-gradient(to bottom, transparent 15%, black 22%, black 68%, transparent 75%);
+  }
+  @media (min-width: 1024px) {
+    .process-fade {
+      -webkit-mask-image: linear-gradient(to bottom, transparent 19%, black 24%, black 84%, transparent 90%);
+      mask-image: linear-gradient(to bottom, transparent 19%, black 24%, black 84%, transparent 90%);
+    }
+  }
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;

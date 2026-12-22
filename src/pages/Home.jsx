@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import HeroSection from '../sections/HeroSection'
-import StudioDescriptionSection from '../sections/StudioDescriptionSection'
 import ServicesSection from '../sections/ServicesSection'
+import ProcessSection from '../sections/ProcessSection'
 import HygieneSectionPreview from '../sections/HygieneSectionPreview'
 import TattooWorksSectionPreview from '../sections/TattooWorksSectionPreview'
 import ArtistsSection from '../sections/ArtistsSection'
@@ -24,8 +24,8 @@ const Home = () => {
   return (
     <div className="min-h-screen overflow-x-clip max-w-full">
       <HeroSection />
-      <StudioDescriptionSection />
       <ServicesSection />
+      <ProcessSection />
       <HygieneSectionPreview />
       <TattooWorksSectionPreview onImageClick={handleImageClick} />
       <ArtistsSection />

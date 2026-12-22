@@ -13,12 +13,11 @@ const Navbar = () => {
   const updateActiveSection = useCallback(() => {
     if (!isHomePage) return
 
-    const scrollPosition = window.scrollY + 120
-
     for (let i = HOME_SECTIONS_ORDER.length - 1; i >= 0; i--) {
       const sectionId = HOME_SECTIONS_ORDER[i]
       const section = document.getElementById(sectionId)
-      if (section && section.offsetTop <= scrollPosition) {
+      // measured on screen so it also works for sections that are pinned while scrolling
+      if (section && section.getBoundingClientRect().top <= 120) {
         setActiveSection(sectionId)
         if (window.location.hash !== `#${sectionId}`) {
           window.history.replaceState(null, '', `#${sectionId}`)
@@ -71,7 +70,9 @@ const Navbar = () => {
     if (link.isHash || (link.hasSectionOnHome && isHomePage)) {
       const section = document.getElementById(link.id)
       if (isHomePage && section) {
-        section.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        // a pinned section sits inside a spacer; its start is the top of that spacer
+        const spacer = section.parentElement?.classList.contains('pin-spacer') ? section.parentElement : null
+        ;(spacer || section).scrollIntoView({ behavior: 'smooth', block: 'start' })
         setActiveSection(link.id)
         window.history.pushState(null, '', `#${link.id}`)
       } else {

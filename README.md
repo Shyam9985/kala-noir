@@ -86,6 +86,7 @@ Most content lives in `src/config/`, so you rarely need to touch components.
 | ------------------------------------------------- | ------------------------------------------- |
 | Studio name, phone, email, address, hours, social | `src/config/siteConfig.js`                  |
 | Tattoo gallery and categories                     | `src/config/tattoos.json`                   |
+| Services (text and photo)                         | `src/config/services.js`                    |
 | Customer reviews                                  | `src/config/reviews.json`                   |
 | Navigation links                                  | `src/config/navConfig.js`                   |
 | Artists                                           | `src/sections/ArtistsSection.jsx`           |

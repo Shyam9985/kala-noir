@@ -15,6 +15,8 @@ const Button = ({
     secondary: 'bg-transparent border-2 border-white text-white hover:bg-white hover:text-black hover:shadow-lg transition-all duration-300',
     outline: 'bg-transparent border-2 border-white text-white hover:bg-white hover:text-black hover:shadow-lg transition-all duration-300',
     ghost: 'bg-transparent text-white hover:bg-white hover:text-black transition-all duration-300',
+    solid: 'bg-light text-black font-semibold hover:bg-gold hover:shadow-glow active:scale-95',
+    glass: 'glass text-light border border-white/15 hover:border-gold hover:text-gold active:scale-95',
   }
   
   return (

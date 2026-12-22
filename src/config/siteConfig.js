@@ -8,7 +8,7 @@ const siteConfig = {
   // Business Information
   business: {
     name: 'KALANOIR',
-    tagline: 'Born in black, living in kalanoir.',
+    tagline: 'Born in black, living in Kalanoir.',
     description: 'Where artistry meets intention. Every tattoo tells a story, and we\'re here to help you tell yours.',
     founded: '2024', // Update with actual founding year
   },

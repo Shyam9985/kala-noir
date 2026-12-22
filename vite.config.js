@@ -21,5 +21,9 @@ export default defineConfig(({ mode }) => {
         },
       },
     ],
+    build: {
+      // three.js is ~680 kB but is lazy-loaded only for the 3D scenes
+      chunkSizeWarningLimit: 800,
+    },
   }
 })
