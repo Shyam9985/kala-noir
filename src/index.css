@@ -1,0 +1,78 @@
+@import './styles/animations.css';
+@import './config/themeConfig.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    max-width: 100vw;
+  }
+  
+  body {
+    @apply bg-black text-light font-body antialiased;
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: clip;
+    max-width: 100vw;
+    position: relative;
+  }
+  
+  /* Prevent horizontal overflow */
+  * {
+    max-width: 100%;
+  }
+  
+  /* Ensure containers don't overflow - use clip to avoid nested scrollbars */
+  #root,
+  .min-h-screen,
+  section {
+    overflow-x: clip;
+    max-width: 100vw;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+    font-family: 'Cinzel', serif;
+  }
+  
+  /* Smooth scroll with offset for fixed navbar */
+  section {
+    scroll-margin-top: 5rem;
+  }
+  
+  /* Ensure sections are scrollable */
+  #home,
+  #about,
+  #tattoo-works,
+  #artists,
+  #services,
+  #get-in-touch {
+    scroll-margin-top: 6rem;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  /* Responsive Hero Background Images */
+  .hero-bg-responsive {
+    background-image: var(--hero-sm);
+  }
+  
+  @media (min-width: 768px) {
+    .hero-bg-responsive {
+      background-image: var(--hero-md);
+    }
+  }
+  
+  @media (min-width: 1024px) {
+    .hero-bg-responsive {
+      background-image: var(--hero-lg);
+    }
+  }
+}

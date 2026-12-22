@@ -1,0 +1,28 @@
+{
+  "reviews": [
+    {
+      "id": 1,
+      "name": "Shyam Prasad",
+      "rating": 5,
+      "date": "January 2026",
+      "comment": "Very happy with my tattoo from kalanoir. The artist abhi was friendly and professional. The studio was clean and comfortable. The design and detailing came out really well. I would definitely recommend this place to anyone looking for a good tattoo.",
+      "avatar": "SP"
+    },
+    {
+      "id": 2,
+      "name": "Sai Purna",
+      "rating": 5,
+      "date": "January 2026",
+      "comment": "Absolutely in love with this piece ❤️ The detailing, shading, and clean line work are just perfect. A very emotional and meaningful tribute – \"Until We Meet Again\" 🕊️ Truly amazing work by the artist, super professional and gentle throughout the session. Highly recommended for anyone looking for quality tattoos! 🔥",
+      "avatar": "SP"
+    },
+    {
+      "id": 3,
+      "name": "Tarun Gedela",
+      "rating": 5,
+      "date": "January 2026",
+      "comment": "This is best experience ever, hesitated a bit before having a tatto, but the artist, the environment had me to go for it and god it is the best descision, if you are looking for a great tatto studio this is the one",
+      "avatar": "TG"
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "categories": [
+    {
+      "id": "all",
+      "title": "All Works"
+    },
+    {
+      "id": "blackwork",
+      "title": "Blackwork",
+      "tattoos": [
+        {
+          "id": "bw-001",
+          "name": "Geometric Design",
+          "artist": "Abhi",
+          "image": "/assets/images/tattoos/black-work/black-work-1.jpeg"
+        },
+        {
+          "id": "bw-002",
+          "name": "Geometric Design",
+          "artist": "Abhi",
+          "image": "/assets/images/tattoos/black-work/black-work-2.jpeg"
+        },
+        {
+          "id": "bw-006",
+          "name": "Lord siva Band tattoo",
+          "artist": "Naveen",
+          "image": "/assets/images/tattoos/black-work/black-work-6.jpeg"
+        },
+        {
+          "id": "bw-003",
+          "name": "Geometric Design",
+          "artist": "Abhi",
+          "image": "/assets/images/tattoos/black-work/black-work-3.jpeg"
+        },
+        {
+          "id": "bw-004",
+          "name": "Geometric Design",
+          "artist": "Abhi",
+          "image": "/assets/images/tattoos/black-work/black-work-4.jpeg"
+        },
+        {
+          "id": "bw-005",
+          "name": "Geometric Design",
+          "artist": "Abhi",
+          "image": "/assets/images/tattoos/black-work/black-work-5.jpeg"
+        },
+        {
+          "id": "bw-007",
+          "name": "Lord siva Band tattoo",
+          "artist": "Naveen",
+          "image": "/assets/images/tattoos/black-work/black-work-7.jpeg"
+        }
+      ]
+    },
+    {
+      "id": "fineline",
+      "title": "Fine Line",
+      "tattoos": [
+        {
+          "id": "fl-001",
+          "name": "Fetish Design",
+          "artist": "Abhi",
+          "image": "/assets/images/tattoos/fine-line/fine-line-1.jpeg"
+        },
+        {
+          "id": "fl-002",
+          "name": "Minimalistic Design",
+          "artist": "Abhi",
+          "image": "/assets/images/tattoos/fine-line/fine-line-2.jpeg"
+        },
+        {
+          "id": "fl-004",
+          "name": "Trishul Design",
+          "artist": "Abhi",
+          "image": "/assets/images/tattoos/fine-line/fine-line-4.jpeg"
+        },
+        {
+          "id": "fl-005",
+          "name": "Trishul Design",
+          "artist": "Abhi",
+          "image": "/assets/images/tattoos/fine-line/fine-line-5.jpeg"
+        },
+        {
+          "id": "fl-006",
+          "name": "Animated Design",
+          "artist": "Abhi",
+          "image": "/assets/images/tattoos/fine-line/fine-line-6.jpeg"
+        },
+        {
+          "id": "fl-007",
+          "name": "Delicate Floral",
+          "artist": "Meera",
+          "image": "/assets/images/tattoos/fine-line/fine-line-7.jpeg"
+        }
+      ]
+    },
+    {
+      "id": "cover-up",
+      "title": "Coverup",
+      "tattoos": [
+        {
+          "id": "cv-001",
+          "name": "Coverup Design",
+          "artist": "Abhi",
+          "image": "/assets/images/tattoos/cover-up/coverup-1.jpeg"
+        },
+        {
+          "id": "cv-002",
+          "name": "Coverup Floral Design",
+          "artist": "Abhi",
+          "image": "/assets/images/tattoos/cover-up/coverup-2.jpeg"
+        }
+      ]
+    },
+    {
+      "id": "potrait",
+      "title": "Potrait Tattoos",
+      "tattoos": [
+        {
+          "id": "pt-001",
+          "name": "Chatrapathi Shivaji Design",
+          "artist": "Abhilash",
+          "image": "/assets/images/tattoos/potrait/potrait-1.jpeg"
+        },
+        {
+          "id": "pt-002",
+          "name": "Mother's photo ",
+          "artist": "Naveen",
+          "image": "/assets/images/tattoos/potrait/potrait-2.jpeg"
+        },
+        {
+          "id": "pt-003",
+          "name": "Father's photo",
+          "artist": "Naveen",
+          "image": "/assets/images/tattoos/potrait/potrait-3.jpeg"
+        },
+        {
+          "id": "pt-004",
+          "name": "Prime minister",
+          "artist": "Naveen",
+          "image": "/assets/images/tattoos/potrait/potrait-4.jpeg"
+        }
+      ]
+    },
+    {
+      "id": "realism",
+      "title": "Realism Tattoos",
+      "tattoos": [
+        {
+          "id": "rl-001",
+          "name": "Realism Design",
+          "artist": "Abhilash",
+          "image": "/assets/images/tattoos/realism/realism-1.jpeg"
+        },
+        {
+          "id": "rl-003",
+          "name": "Lord Ganesh",
+          "artist": "Abhilash",
+          "image": "/assets/images/tattoos/realism/realism-3.jpeg"
+        },
+        {
+          "id": "rl-004",
+          "name": "Realism Design",
+          "artist": "Abhilash",
+          "image": "/assets/images/tattoos/realism/realism-4.jpeg"
+        },
+        {
+          "id": "rl-005",
+          "name": "Lord Shiva",
+          "artist": "Abhilash",
+          "image": "/assets/images/tattoos/realism/realism-5.jpeg"
+        },
+        {
+          "id": "rl-006",
+          "name": "Nature Design",
+          "artist": "Abhilash",
+          "image": "/assets/images/tattoos/realism/realism-6.jpeg"
+        },
+        {
+          "id": "rl-007",
+          "name": "Back piece Design",
+          "artist": "Naveen",
+          "image": "/assets/images/tattoos/realism/realism-7.jpeg"
+        }
+      ]
+    },
+    {
+      "id": "texture",
+      "title": "Texture Tattoos",
+      "tattoos": [
+        {
+          "id": "tx-001",
+          "name": "Texture Design",
+          "artist": "Abhi",
+          "image": "/assets/images/tattoos/texture/texture-1.jpeg"
+        },
+        {
+          "id": "tx-002",
+          "name": "Sculpture Design",
+          "artist": "Abhi",
+          "image": "/assets/images/tattoos/texture/sculpture-1.jpeg"
+        },
+        {
+          "id": "tx-003",
+          "name": "Sculpture Design",
+          "artist": "Abhilash",
+          "image": "/assets/images/tattoos/texture/sculpture-2.jpeg"
+        }
+      ]
+    },
+    {
+      "id": "color",
+      "title": "Color Tattoos",
+      "tattoos": [
+        {
+          "id": "cl-001",
+          "name": "Color Design",
+          "artist": "Abhilash",
+          "image": "/assets/images/tattoos/color/color-1.jpeg"
+        },
+        {
+          "id": "cl-002",
+          "name": "Animated Floral",
+          "artist": "Abhilash",
+          "image": "/assets/images/tattoos/color/color-2.jpeg"
+        }
+      ]
+    }
+  ]
+}

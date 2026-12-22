@@ -1,0 +1,17 @@
+/* Theme Configuration */
+/* 
+   IMPORTANT: This file is no longer used for theming!
+   
+   To change themes:
+   1. Open src/config/themes.js
+   2. Change line: export const activeTheme = 'yourThemeName'
+   3. Restart dev server: npm run dev
+   
+   Available themes:
+   - 'classicGold'    - Gold (#C2A14D)
+   - 'modernBlue'     - Blue (#3B82F6)
+   - 'elegantPurple'  - Purple (#A855F7)
+   - 'vibrantRed'     - Red (#EF4444)
+   
+   Colors are now loaded directly into Tailwind from themes.js
+*/
