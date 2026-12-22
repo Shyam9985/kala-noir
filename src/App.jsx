@@ -12,6 +12,28 @@ import TermsOfServicePage from './pages/TermsOfServicePage'
 import NotFoundPage from './pages/NotFoundPage'
 import { colors } from './config/themes'
 
+// Browser tab title for each page (the default title is in index.html)
+const PAGE_TITLES = {
+  '/about': 'About Us',
+  '/tattoo-works': 'Tattoo Works',
+  '/book-appointment': 'Book an Appointment',
+  '/hygiene': 'Hygiene & Safety',
+  '/privacy': 'Privacy Policy',
+  '/terms': 'Terms of Service',
+}
+const DEFAULT_TITLE = 'Kalanoir Tattoo Studio | Custom Tattoos in Rajamahendravaram'
+
+const PageTitle = () => {
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    const page = PAGE_TITLES[pathname]
+    document.title = page ? `${page} | Kalanoir Tattoo Studio` : DEFAULT_TITLE
+  }, [pathname])
+
+  return null
+}
+
 const ScrollToHash = () => {
   const { pathname, hash } = useLocation()
 
@@ -50,6 +72,7 @@ function App() {
 
   return (
     <Router>
+      <PageTitle />
       <ScrollToHash />
       <div className="min-h-screen flex flex-col overflow-x-clip max-w-full">
         <Navbar />

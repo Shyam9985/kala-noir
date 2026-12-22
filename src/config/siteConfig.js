@@ -92,12 +92,12 @@ const siteConfig = {
     'No Preference'
   ],
 
-  // SEO & Meta Information
+  // SEO & Meta Information (the live tags are in index.html; keep both in sync)
   seo: {
     title: 'Kalanoir Tattoo Studio | Premium Tattoos in Rajamahendravaram',
     description: 'Kalanoir Tattoo Studio - Where artistry meets intention. Professional tattoo artists in Rajamahendravaram, Andhra Pradesh. Custom designs, hygiene-focused, and artistic excellence.',
     keywords: 'tattoo studio, rajamahendravaram tattoos, custom tattoos, tattoo artists, andhra pradesh tattoos, kalanoir',
-    ogImage: '/assets/images/og-image.jpg', // Add an og-image for social sharing
+    ogImage: '/assets/images/og-image.jpg', // 1200x630 social share image
   },
 
   // Legal Pages
