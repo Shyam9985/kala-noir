@@ -1,129 +1,135 @@
-# Kalanoir - Premium Tattoo Studio Website
+# Kalanoir – Tattoo Studio Website
 
-A premium, dark, minimal, and artistic website for Kalanoir tattoo studio built with React and Tailwind CSS.
+> *Born in black, living in kalanoir.*
 
-## 🚀 Features
+**Kalanoir** is a tattoo studio in Rajamahendravaram, Andhra Pradesh, where artistry meets intention. Its artists work in blackwork, fine line, realism, portrait, cover-up, color and texture, in a clean, hygienic studio. This is the studio's official website: browse the work, meet the artists and book an appointment.
 
-- **Mobile-First Design**: Fully responsive, optimized for mobile devices
-- **Centralized Styling**: All colors, fonts, and spacing defined in `tailwind.config.js`
-- **JSON-Driven Gallery**: Tattoo portfolio managed via `src/config/tattoos.json`
-- **Modern UI/UX**: Dark theme with gold accents, smooth transitions
-- **React Router**: Multi-page navigation with active state highlighting
+**Tech stack:** React 18, Vite 5, Tailwind CSS 3, React Router 6. Hosted on Netlify.
 
-## 📁 Project Structure
+---
 
-```
-src/
- ├── assets/
- │    ├── images/
- │    │    ├── tattoos/     # Tattoo portfolio images
- │    │    ├── artists/     # Artist photos
- │    │    ├── studio/      # Studio images
- │
- ├── config/
- │    ├── tattoos.json      # Tattoo gallery configuration
- │
- ├── components/
- │    ├── layout/
- │    │    ├── Navbar.jsx
- │    │    ├── Footer.jsx
- │    ├── ui/
- │    │    ├── Button.jsx
- │    │    ├── SectionHeader.jsx
- │    ├── cards/
- │    │    ├── TattooCard.jsx
- │    │    ├── ServiceCard.jsx
- │    │    ├── ArtistCard.jsx
- │
- ├── pages/
- │    ├── Home.jsx
- │    ├── About.jsx
- │    ├── TattooWorks.jsx
- │    ├── Artists.jsx
- │    ├── Services.jsx
- │    ├── GetInTouch.jsx
- │
- ├── App.jsx
- ├── main.jsx
- └── index.css
-```
+## Getting Started
 
-## 🎨 Design System
+**Requirements:** Node.js 18+ and npm.
 
-### Colors
-- `black`: #0B0B0B
-- `dark`: #111111
-- `darker`: #1A1A1A
-- `light`: #F2F2EE
-- `muted`: #888888
-- `gold`: #C2A14D (accent)
-
-### Fonts
-- **Headings**: Cinzel (serif)
-- **Body**: Montserrat (sans-serif)
-
-## 🛠️ Installation
-
-1. Install dependencies:
 ```bash
-npm install
+npm install       # install dependencies
+npm run dev       # start dev server at http://localhost:5173
+npm run build     # production build into dist/
+npm run preview   # preview the production build locally
 ```
 
-2. Start development server:
-```bash
-npm run dev
+---
+
+## Branches
+
+| Branch        | Purpose                                                        |
+| ------------- | -------------------------------------------------------------- |
+| `development` | Default branch. All day-to-day work happens here.              |
+| `main`        | Production. Netlify deploys the live site from this branch.    |
+
+**Workflow:** work on `development` (or a feature branch off it), then merge `development` into `main` when it is ready to go live.
+
+---
+
+## Pages
+
+| Route               | Page                                                            |
+| ------------------- | --------------------------------------------------------------- |
+| `/`                 | Home: hero, services, hygiene, works, artists, reviews, contact |
+| `/about`            | About the studio                                                |
+| `/tattoo-works`     | Full gallery with category filter and lightbox                  |
+| `/book-appointment` | Book an appointment                                             |
+| `/hygiene`          | Hygiene and safety practices                                    |
+| `/privacy`          | Privacy policy                                                  |
+| `/terms`            | Terms of service                                                |
+| `*`                 | 404 page                                                        |
+
+---
+
+## Project Structure
+
+```
+kalanoir/
+├── public/
+│   └── assets/                 # Served as-is at /assets/...
+│       ├── logo*.png, hero*.*  # Logos and hero images
+│       └── images/
+│           ├── artists/        # Artist photos
+│           └── tattoos/        # Gallery images, one folder per category
+├── src/
+│   ├── components/
+│   │   ├── cards/              # ArtistCard, ServiceCard, TattooCard
+│   │   ├── layout/             # Navbar, Footer
+│   │   └── ui/                 # Button, Lightbox, Toast, SectionHeader, animations
+│   ├── config/                 # Site content and theme (see below)
+│   ├── hooks/                  # useScrollAnimation
+│   ├── pages/                  # One component per route
+│   ├── sections/               # Page sections and home-page previews
+│   ├── styles/                 # animations.css
+│   ├── utils/                  # applyTheme
+│   ├── App.jsx                 # Routes
+│   ├── main.jsx                # Entry point
+│   └── index.css               # Tailwind and global styles
+├── index.html
+├── netlify.toml                # Netlify build and SPA redirect
+├── tailwind.config.js          # Reads colors from src/config/themes.js
+└── vite.config.js
 ```
 
-3. Build for production:
-```bash
-npm run build
+---
+
+## Updating Content
+
+Most content lives in `src/config/`, so you rarely need to touch components.
+
+| What to change                                    | File                                        |
+| ------------------------------------------------- | ------------------------------------------- |
+| Studio name, phone, email, address, hours, social | `src/config/siteConfig.js`                  |
+| Tattoo gallery and categories                     | `src/config/tattoos.json`                   |
+| Customer reviews                                  | `src/config/reviews.json`                   |
+| Navigation links                                  | `src/config/navConfig.js`                   |
+| Artists                                           | `src/sections/ArtistsSection.jsx`           |
+| Color theme                                       | `src/config/themes.js` (`activeTheme`)      |
+
+### Add a tattoo to the gallery
+
+1. Put the image in `public/assets/images/tattoos/<category>/`, e.g. `black-work/black-work-8.jpeg`.
+2. Add an entry to that category in `src/config/tattoos.json`:
+
+   ```json
+   {
+     "id": "bw-008",
+     "name": "Tattoo Name",
+     "artist": "Abhi",
+     "image": "/assets/images/tattoos/black-work/black-work-8.jpeg"
+   }
+   ```
+
+Image paths start with `/assets/...` because files in `public/` are served from the site root. Compress images before adding them; square images (min 800×800) look best.
+
+### Change the theme
+
+Open `src/config/themes.js` and set the last line to one of `dark`, `classicProfessional`, `classicGold` or `vibrantRed`:
+
+```js
+export const activeTheme = 'classicGold'
 ```
 
-## 📝 Adding Tattoos
+Restart `npm run dev` afterwards. More detail is in [`src/config/README.md`](src/config/README.md).
 
-Edit `src/config/tattoos.json` to add new tattoos:
+---
 
-```json
-{
-  "categories": [
-    {
-      "id": "blackwork",
-      "title": "Blackwork",
-      "tattoos": [
-        {
-          "id": "bw-001",
-          "name": "Tattoo Name",
-          "artist": "Artist Name",
-          "image": "/assets/images/tattoos/your-image.jpg"
-        }
-      ]
-    }
-  ]
-}
-```
+## Deployment
 
-Place your images in `src/assets/images/tattoos/` directory.
+Netlify builds the site using `netlify.toml`:
 
-## 🎯 Pages
+- **Build command:** `npm run build`
+- **Publish directory:** `dist`
+- **Production branch:** `main` (set in Netlify under *Site configuration → Build & deploy → Branches*)
 
-- **Home**: Hero section with previews of all sections
-- **About**: Studio story, philosophy, and statistics
-- **Tattoo Works**: Filterable gallery with lightbox
-- **Artists**: Artist profiles with photos and specializations
-- **Services**: Services, process, and pricing information
-- **Get In Touch**: Contact form, studio info, and map
+`netlify.toml` also has a redirect that serves `index.html` for every route, so reloading pages like `/about` works.
 
-## 📱 Mobile-First
-
-All components are designed mobile-first with responsive breakpoints:
-- Mobile: Default (no prefix)
-- Tablet: `sm:` (640px+)
-- Desktop: `md:` (768px+), `lg:` (1024px+), `xl:` (1280px+)
-
-## 🔧 Customization
-
-All styling is centralized in `tailwind.config.js`. Update colors, fonts, spacing, and border radius there to change the entire site's appearance.
-
-## 📄 License
+---
 
 © 2025 Kalanoir. All rights reserved.
