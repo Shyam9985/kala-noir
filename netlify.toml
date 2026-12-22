@@ -1,3 +1,11 @@
 [build]
   command = "npm run build"
   publish = "dist"
+
+# Single-page app: serve index.html for all routes so React Router
+# handles deep links like /about on refresh. Real files in dist are
+# still served first, since redirects without force=true don't override them.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
