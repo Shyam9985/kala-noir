@@ -86,9 +86,9 @@ const siteConfig = {
 
   // Artists (for contact forms)
   artists: [
-    'Arjun',
-    'Meera',
-    'Ravi',
+    'Abhiram',
+    'Abhilash',
+    'Naveen Kumar',
     'No Preference'
   ],
 
