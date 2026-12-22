@@ -67,7 +67,6 @@ kalanoir/
 │   ├── pages/                  # One component per route
 │   ├── sections/               # Page sections and home-page previews
 │   ├── styles/                 # animations.css
-│   ├── utils/                  # applyTheme
 │   ├── App.jsx                 # Routes
 │   ├── main.jsx                # Entry point
 │   └── index.css               # Tailwind and global styles
