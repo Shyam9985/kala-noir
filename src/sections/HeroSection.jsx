@@ -71,7 +71,7 @@ const HeroSection = () => {
       {ready && !enabled && <StaticReveal />}
 
       {/* dark halo behind the text so it stays readable over the photo */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_58%_56%_at_50%_53%,rgba(10,10,10,0.86)_0%,rgba(10,10,10,0.6)_50%,transparent_82%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_56%_46%_at_50%_50%,rgba(10,10,10,0.8)_0%,rgba(10,10,10,0.5)_50%,transparent_82%)]" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-black" />
 
       {/* content */}
@@ -83,30 +83,19 @@ const HeroSection = () => {
           KALANOIR
         </h1>
 
-        <div {...reveal(0.45)} className={`${reveal(0.45).className} mt-5 sm:mt-7 flex items-center gap-4`}>
+        <div {...reveal(0.45)} className={`${reveal(0.45).className} mt-6 sm:mt-8 flex items-center gap-4`}>
           <span className="h-px w-10 sm:w-16 bg-gold/70" />
           <span className="h-1.5 w-1.5 rotate-45 bg-gold" />
           <span className="h-px w-10 sm:w-16 bg-gold/70" />
         </div>
 
-        <p {...reveal(0.6)} className={`${reveal(0.6).className} mt-4 sm:mt-6 font-heading text-lg sm:text-2xl text-light/85`}>
+        <p {...reveal(0.6)} className={`${reveal(0.6).className} mt-5 sm:mt-7 font-heading text-lg sm:text-2xl text-light/85`}>
           {siteConfig.business.tagline}
         </p>
 
-        {/* studio statement (used to be its own block under the hero) */}
-        <div {...reveal(0.75)} className={`${reveal(0.75).className} mt-6 max-w-xl sm:mt-8 sm:max-w-2xl`}>
-          <p className="font-heading text-sm font-semibold leading-relaxed text-light sm:text-lg md:text-xl">
-            {siteConfig.business.description}
-          </p>
-          <p className="mx-auto mt-3 max-w-xl font-body text-xs leading-relaxed text-light/60 sm:text-sm md:text-base">
-            At Kalanoir, we believe in creating permanent art that reflects your unique identity. Our studio combines
-            professional expertise with artistic vision to deliver tattoos that stand the test of time.
-          </p>
-        </div>
-
         <div
-          {...reveal(0.95)}
-          className={`${reveal(0.95).className} pointer-events-auto mt-7 sm:mt-9 flex w-full max-w-xs sm:max-w-none flex-col sm:flex-row gap-4 justify-center`}
+          {...reveal(0.8)}
+          className={`${reveal(0.8).className} pointer-events-auto mt-9 sm:mt-12 flex w-full max-w-xs sm:max-w-none flex-col sm:flex-row gap-4 justify-center`}
         >
           <Link to="/book-appointment" className="w-full sm:w-auto">
             <Button variant="solid" className="w-full sm:w-auto sm:px-8" tabIndex={-1}>

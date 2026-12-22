@@ -4,6 +4,7 @@ import ScrollSection from '../components/ui/ScrollSection'
 import AnimatedElement from '../components/ui/AnimatedElement'
 import SectionHeader from '../components/ui/SectionHeader'
 import Button from '../components/ui/Button'
+import siteConfig from '../config/siteConfig'
 
 const AboutSectionPreview = () => {
   return (
@@ -16,15 +17,23 @@ const AboutSectionPreview = () => {
           />
         </AnimatedElement>
         <div className="max-w-4xl mx-auto">
+          {/* the studio's statement, followed by the story behind it */}
+          <AnimatedElement animation="fadeInUp" delay={0.15}>
+            <p className="mb-8 text-center font-heading text-xl font-semibold leading-relaxed text-light md:text-2xl">
+              {siteConfig.business.description}
+            </p>
+          </AnimatedElement>
           <AnimatedElement animation="fadeInUp" delay={0.2}>
             <div className="space-y-6 text-muted font-body text-base md:text-lg leading-relaxed mb-8">
               <p>
-                Kalanoir was born from a vision to create a space where tattoo artistry meets intentional design. 
-                The name "Kalanoir" reflects our philosophy—"Kala," meaning art in Sanskrit, and "Noir," representing the depth, mystery, and sophistication of our work.
+                Kalanoir was born from that vision. The name reflects our philosophy: "Kala," meaning art in Sanskrit,
+                and "Noir," representing the depth, mystery, and sophistication of our work.
               </p>
               <p>
-                We believe every tattoo should be a meaningful expression of the individual, not just a decoration. At Kalanoir, 
-                each piece is thoughtfully designed to tell a story, crafted with precision and purpose.
+                We believe a tattoo should be a meaningful expression of who you are, not just a decoration: permanent
+                art that reflects your unique identity. Our studio combines professional expertise with artistic vision,
+                so every piece is thoughtfully designed, crafted with precision and purpose, and made to stand the test
+                of time.
               </p>
             </div>
           </AnimatedElement>
