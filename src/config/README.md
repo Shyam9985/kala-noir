@@ -32,15 +32,6 @@ Main configuration file containing all business information, contact details, an
 ### `tattoos.json`
 Tattoo gallery data and categories.
 
-### `colors.js`
-Re-exports colors from the active theme (for backward compatibility).
-
-### `theme.js`
-Provides structured theme object for components (auto-updates with active theme).
-
-### `themeConfig.css`
-Legacy file - no longer used. Themes are now loaded directly via JavaScript.
-
 ## Quick Reference: siteConfig.js
 
 ### Business Information
@@ -241,19 +232,8 @@ src/config/
 ├── siteConfig.js       ← Main site configuration
 ├── reviews.json        ← Google Reviews data (NEW!)
 ├── tattoos.json        ← Gallery data
-├── colors.js           ← Theme colors
-├── themes.js           ← Theme presets
-└── themeConfig.css     ← CSS variables
+└── themes.js           ← Theme presets
 ```
-
-## Need Help?
-
-See the root-level documentation files:
-- `UPDATE_CONFIG_GUIDE.md` - Complete migration guide
-- `CENTRALIZED_CONFIG_SUMMARY.md` - Implementation status and progress
-- `HOW_TO_UPDATE_REVIEWS.md` - Guide for updating Google reviews
-
----
 
 **Tip**: This centralized approach makes it easy to:
 - Update contact information site-wide

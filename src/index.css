@@ -1,5 +1,4 @@
 @import './styles/animations.css';
-@import './config/themeConfig.css';
 
 @tailwind base;
 @tailwind components;
