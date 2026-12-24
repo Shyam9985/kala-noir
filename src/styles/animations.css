@@ -416,3 +416,13 @@
     opacity: 1;
   }
 }
+
+/* Reviews deck: the gold bar that fills while a review is in front */
+@keyframes deckTimer {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
