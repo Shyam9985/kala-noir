@@ -108,19 +108,23 @@ export async function createLayers() {
     await new Promise((resolve) => setTimeout(resolve, 0))
     sliceStart = performance.now()
   }
-  const scale = img.width / PHOTO.width
-  const source = makeCanvas(img.width, img.height)
+  // (sizes and pixel arrays are read once here: asking the image or canvas for them
+  // inside the loops below is surprisingly slow)
+  const iw = img.width
+  const ih = img.height
+  const scale = iw / PHOTO.width
+  const source = makeCanvas(iw, ih)
   const sctx = source.getContext('2d', { willReadFrequently: true })
   sctx.drawImage(img, 0, 0)
-  const src = sctx.getImageData(0, 0, img.width, img.height).data
+  const src = sctx.getImageData(0, 0, iw, ih).data
   const sample = (x, y, c) => {
-    const x0 = Math.min(img.width - 2, Math.max(0, Math.floor(x)))
-    const y0 = Math.min(img.height - 2, Math.max(0, Math.floor(y)))
+    const x0 = Math.min(iw - 2, Math.max(0, Math.floor(x)))
+    const y0 = Math.min(ih - 2, Math.max(0, Math.floor(y)))
     const fx = clamp01(x - x0)
     const fy = clamp01(y - y0)
-    const i = (y0 * img.width + x0) * 4 + c
+    const i = (y0 * iw + x0) * 4 + c
     const top = src[i] * (1 - fx) + src[i + 4] * fx
-    const bottom = src[i + img.width * 4] * (1 - fx) + src[i + img.width * 4 + 4] * fx
+    const bottom = src[i + iw * 4] * (1 - fx) + src[i + iw * 4 + 4] * fx
     return top * (1 - fy) + bottom * fy
   }
 
@@ -140,6 +144,7 @@ export async function createLayers() {
   const unrolled = makeCanvas()
   const uctx = unrolled.getContext('2d', { willReadFrequently: true })
   const flat = uctx.createImageData(W, H)
+  const flatPx = flat.data
   for (let y = 0; y < H; y++) {
     await breathe()
     const row = PHOTO.rows[0] + ((y + 0.5) / H) * span
@@ -147,10 +152,10 @@ export async function createLayers() {
     for (let x = 0; x < W; x++) {
       const px = (left + across[x] * (right - left)) * scale
       const i = (y * W + x) * 4
-      flat.data[i] = sample(px, row * scale, 0)
-      flat.data[i + 1] = sample(px, row * scale, 1)
-      flat.data[i + 2] = sample(px, row * scale, 2)
-      flat.data[i + 3] = 255
+      flatPx[i] = sample(px, row * scale, 0)
+      flatPx[i + 1] = sample(px, row * scale, 1)
+      flatPx[i + 2] = sample(px, row * scale, 2)
+      flatPx[i + 3] = 255
     }
   }
   uctx.putImageData(flat, 0, 0)
@@ -164,14 +169,15 @@ export async function createLayers() {
   lctx.imageSmoothingQuality = 'high'
   lctx.drawImage(unrolled, 0, 0, lw, lh)
   const lowData = lctx.getImageData(0, 0, lw, lh)
+  const lowPx = lowData.data
   for (let c = 0; c < 3; c++) {
     const channel = new Float32Array(lw * lh)
-    for (let i = 0; i < channel.length; i++) channel[i] = lowData.data[i * 4 + c]
+    for (let i = 0; i < channel.length; i++) channel[i] = lowPx[i * 4 + c]
     await breathe()
     const opened = rankFilter(channel, lw, lh, 26, Math.max)
     await breathe()
     const closed = rankFilter(opened, lw, lh, 26, Math.min)
-    for (let i = 0; i < channel.length; i++) lowData.data[i * 4 + c] = closed[i]
+    for (let i = 0; i < channel.length; i++) lowPx[i * 4 + c] = closed[i]
   }
   lctx.putImageData(lowData, 0, 0)
   const skin = blurred(blurred(low, W / lw), 14)
@@ -183,10 +189,10 @@ export async function createLayers() {
   const sum = [0, 0, 0, 0, 0, 0]
   for (let i = 0; i < W * H; i += 7) {
     const lumSkin = bare[i * 4] + bare[i * 4 + 1] + bare[i * 4 + 2]
-    const lumReal = flat.data[i * 4] + flat.data[i * 4 + 1] + flat.data[i * 4 + 2]
+    const lumReal = flatPx[i * 4] + flatPx[i * 4 + 1] + flatPx[i * 4 + 2]
     if (lumReal > lumSkin * 0.88) {
       for (let c = 0; c < 3; c++) {
-        sum[c] += flat.data[i * 4 + c]
+        sum[c] += flatPx[i * 4 + c]
         sum[c + 3] += bare[i * 4 + c]
       }
     }
@@ -200,6 +206,9 @@ export async function createLayers() {
   const photoData = uctx.createImageData(W, H)
   const maskData = uctx.createImageData(W, H)
   const pencilData = uctx.createImageData(W, H)
+  const photoPx = photoData.data
+  const maskPx = maskData.data
+  const pencilPx = pencilData.data
   for (let y = 0; y < H; y++) {
     await breathe()
     for (let x = 0; x < W; x++) {
@@ -211,28 +220,30 @@ export async function createLayers() {
         const s = bare[i + c] * gain[c]
         bare[i + c] = s * grain
         lumSkin += s
-        lumReal += flat.data[i + c]
-        photoData.data[i + c] = s + (flat.data[i + c] - s) * front[x]
+        lumReal += flatPx[i + c]
+        photoPx[i + c] = s + (flatPx[i + c] - s) * front[x]
       }
-      photoData.data[i + 3] = 255
+      photoPx[i + 3] = 255
       // ink = how much darker the photo is than the bare skin
       const dark = clamp01(((lumSkin - lumReal) / Math.max(1, lumSkin) - 0.15) / 0.45)
       const ink = dark * drawn[x]
       // light background shading is left out of the drawing so it does not read as a grey box
       const lead = Math.pow(smooth(0.08, 0.9, dark), 0.9) * sketched[x] * 235
-      maskData.data[i] = lead
-      maskData.data[i + 3] = 255
-      pencilData.data[i] = lead
-      pencilData.data[i + 1] = lead
-      pencilData.data[i + 2] = lead
-      pencilData.data[i + 3] = 255
+      maskPx[i] = lead
+      maskPx[i + 3] = 255
+      pencilPx[i] = lead
+      pencilPx[i + 1] = lead
+      pencilPx[i + 2] = lead
+      pencilPx[i + 3] = 255
       // the stencil is line work: the outlines of the design plus its darkest areas
       let outline = 0
       if (x > 0 && x < W - 1 && y > 0 && y < H - 1) {
-        const lum = (j) => flat.data[j] + flat.data[j + 1] + flat.data[j + 2]
-        outline = Math.hypot(lum(i + 4) - lum(i - 4), lum(i + W * 4) - lum(i - W * 4)) / 765
+        const lum = (j) => flatPx[j] + flatPx[j + 1] + flatPx[j + 2]
+        const dx = lum(i + 4) - lum(i - 4)
+        const dy = lum(i + W * 4) - lum(i - W * 4)
+        outline = Math.sqrt(dx * dx + dy * dy) / 765
       }
-      maskData.data[i + 2] = Math.min(1, smooth(0.05, 0.2, outline) * 0.85 + smooth(0.6, 0.95, ink) * 0.4) * drawn[x] * 230
+      maskPx[i + 2] = Math.min(1, smooth(0.05, 0.2, outline) * 0.85 + smooth(0.6, 0.95, ink) * 0.4) * drawn[x] * 230
     }
   }
   kctx.putImageData(skinData, 0, 0)
@@ -242,7 +253,7 @@ export async function createLayers() {
   await breathe()
   pencil.getContext('2d').putImageData(pencilData, 0, 0)
   const sketch = blurred(pencil, 7).getContext('2d').getImageData(0, 0, W, H).data
-  for (let i = 0; i < W * H * 4; i += 4) maskData.data[i + 1] = sketch[i]
+  for (let i = 0; i < W * H * 4; i += 4) maskPx[i + 1] = sketch[i]
   masks.getContext('2d').putImageData(maskData, 0, 0)
 
   return { skin, photo, masks }
@@ -264,11 +275,12 @@ export function drawPaper(ctx) {
 
 /**
  * Where the tool is while a drawing or the tattoo is `amount` (0..1) done: it works from
- * the top down, sweeping from side to side `sweeps` times. Writes canvas pixels into `out`.
+ * the top down, and `sweep` (an angle that keeps growing) moves it from side to side,
+ * `reach` pixels either way around `centre`. Writes canvas pixels into `out`.
  */
-export function toolTip(amount, sweeps, out) {
+export function toolTip(amount, sweep, out, reach = 86, centre = W / 2) {
   const edge = TOP + amount * (H - TOP + FEATHER)
-  out[0] = W / 2 + Math.sin(amount * sweeps * Math.PI * 2) * 86
+  out[0] = centre + Math.sin(sweep) * reach
   out[1] = Math.min(BOTTOM, edge - FEATHER * 0.5)
   return out
 }

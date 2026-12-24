@@ -7,7 +7,8 @@ import { CANVAS, SHEET, armWidth, createLayers, drawPaper, toolTip } from './pro
 import { createSheetMaterial } from './processMaterial'
 
 /**
- * "Our Process" story, driven by the scroll position (`progress`, a ref holding 0..1).
+ * "Our Process" story, driven by `progress` (a ref holding 0..1). The section already
+ * smooths it, so the story glides after the scroll instead of jumping with it.
  * One real tattoo from the studio is followed from idea to healed skin:
  *
  *   01 Consultation     a pencil roughs the idea out on a sheet of paper
@@ -113,8 +114,12 @@ function Story({ progress }) {
   const size = useThree((s) => s.size)
   const viewport = useThree((s) => s.viewport)
   const gl = useThree((s) => s.gl)
+  const scene = useThree((s) => s.scene)
+  const camera = useThree((s) => s.camera)
 
-  const smoothed = useRef(0)
+  // side-to-side strokes of the pencil and the machine: they run on time, faster while the
+  // work is advancing, so a quick scroll never makes the tools whip around
+  const strokes = useRef({ pencil: 0, pen: 0, pencilAt: 0, penAt: 0, pencilBusy: 0, penBusy: 0 })
   const stage = useRef()
   const pose = useRef()
   const pencil = useRef()
@@ -123,6 +128,7 @@ function Story({ progress }) {
   const penState = useRef({ presence: 0, d: 0 })
   const last = useRef({ bend: -1 })
   const ready = useRef(false) // artwork prepared and handed to the graphics card
+  const warmUp = useRef(0) // frames waited before the shaders are built (see below)
   const scratch = useMemo(() => ({ point: new THREE.Vector3(), target: new THREE.Vector3(), tip: [320, 140] }), [])
 
   const sheet = useMemo(() => {
@@ -178,8 +184,19 @@ function Story({ progress }) {
 
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.1)
-    smoothed.current = THREE.MathUtils.damp(smoothed.current, progress.current, 4, dt)
-    const t = clamp01(smoothed.current) * 4 // 0..4, one unit per step
+
+    // Building the shaders is the slowest part of starting a 3D scene and would freeze the
+    // page for a moment if it happened while drawing. So the story stays hidden until the
+    // lighting exists, the shaders are built in the background, and only then is it shown.
+    if (warmUp.current >= 0 && scene.environment && ++warmUp.current === 3) {
+      const reveal = () => {
+        warmUp.current = -1
+        if (stage.current) stage.current.visible = true
+      }
+      if (gl.compileAsync) gl.compileAsync(scene, camera).then(reveal, reveal)
+      else reveal()
+    }
+    const t = clamp01(progress.current) * 4 // 0..4, one unit per step
     const time = state.clock.elapsedTime
 
     // ---- what is happening at this point of the story
@@ -194,6 +211,15 @@ function Story({ progress }) {
     const sealOut = ramp(1.95, 2.05, t)
     const penIn = ramp(2.36, 2.5, t) * (1 - ramp(2.97, 3.1, t))
     const care = ramp(3.15, 3.55, t)
+    // how busy each tool is: 0 = resting on the sheet, 1 = working at full pace
+    const k = strokes.current
+    const drawing = clean > 0 ? 1 + clean : rough
+    k.pencilBusy = THREE.MathUtils.damp(k.pencilBusy, Math.min(1, (Math.abs(drawing - k.pencilAt) / Math.max(dt, 1e-3)) * 3), 5, dt)
+    k.penBusy = THREE.MathUtils.damp(k.penBusy, Math.min(1, (Math.abs(ink - k.penAt) / Math.max(dt, 1e-3)) * 3), 5, dt)
+    k.pencilAt = drawing
+    k.penAt = ink
+    k.pencil += dt * (0.7 + 3.6 * k.pencilBusy)
+    k.pen += dt * (0.6 + 3.2 * k.penBusy)
     sheet.uniforms.uArt.value.set(rough, 1 - ramp(1.3, 1.8, t), clean, skin)
     sheet.uniforms.uInk.value.set(ink, red)
     // the artwork fades in once it is ready instead of popping onto the paper
@@ -235,10 +261,10 @@ function Story({ progress }) {
     // (tools that are not in use are shrunk to nothing instead of hidden, so their
     // shaders are compiled up front and not in the middle of the scroll)
     if (pencil.current) {
-      placePixel(clean > 0 ? toolTip(clean, 7, scratch.tip) : toolTip(rough, 5, scratch.tip), 0, scratch.target)
+      placePixel(toolTip(clean > 0 ? clean : rough, k.pencil, scratch.tip), 0, scratch.target)
       scratch.target.z = 0.01 + (1 - pencilIn) * 0.7
       scratch.target.y += (1 - pencilIn) * 0.3
-      pencil.current.position.lerp(scratch.target, 1 - Math.exp(-14 * dt))
+      pencil.current.position.lerp(scratch.target, 1 - Math.exp(-9 * dt))
       pencil.current.scale.setScalar(Math.max(0.001, pencilIn))
     }
 
@@ -254,19 +280,19 @@ function Story({ progress }) {
     // ---- tattoo machine follows the ink
     if (pen.current) {
       penState.current.presence = penIn
-      placePixel(toolTip(ink, 9, scratch.tip), bend, scratch.target)
+      placePixel(toolTip(ink, k.pen, scratch.tip, 46, CANVAS.width / 2 + 16), bend, scratch.target)
       scratch.target.addScaledVector(PEN_TIP, -PEN_SIZE)
       scratch.target.x += (1 - penIn) * 0.5
       scratch.target.y += (1 - penIn) * 0.5
       scratch.target.z += (1 - penIn) * 0.9
-      pen.current.position.lerp(scratch.target, 1 - Math.exp(-12 * dt))
+      pen.current.position.lerp(scratch.target, 1 - Math.exp(-9 * dt))
       pen.current.scale.setScalar(Math.max(0.001, penIn) * PEN_SIZE)
     }
 
   })
 
   return (
-    <group ref={stage}>
+    <group ref={stage} visible={false}>
       <group ref={pose}>
         <mesh geometry={sheet.geometry} material={sheet.material} />
         <Pencil tool={pencil} />

@@ -30,6 +30,31 @@ export const processSteps = [
   },
 ]
 
+// How the story follows the scroll: it glides towards the scroll position instead of
+// jumping with every wheel tick. GLIDE is roughly how long it takes to catch up (seconds),
+// TOP_SPEED caps how fast the story may play (1 = the whole story per second).
+const GLIDE = 0.38
+const TOP_SPEED = 0.3
+
+/** Moves `state.value` towards `target` with a soft start and a soft landing */
+function glide(state, target, dt) {
+  const omega = 2 / GLIDE
+  const x = omega * dt
+  const decay = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x)
+  const reach = TOP_SPEED * GLIDE
+  const change = Math.min(reach, Math.max(-reach, state.value - target))
+  const aim = state.value - change
+  const temp = (state.velocity + omega * change) * dt
+  state.velocity = (state.velocity - omega * temp) * decay
+  let next = aim + (change + temp) * decay
+  // never run past the scroll position
+  if (target - state.value > 0 === next > target) {
+    next = target
+    state.velocity = 0
+  }
+  state.value = next
+}
+
 /** Plain version: reduced motion, low-power devices, no WebGL */
 const StaticProcess = () => (
   <section id="process" className="py-section px-4 sm:px-6 lg:px-8">
@@ -60,17 +85,53 @@ const PinnedProcess = () => {
   const sectionRef = useRef(null)
   const triggerRef = useRef(null)
   const fillRef = useRef(null)
-  const progress = useRef(0)
+  const progress = useRef(0) // where the story is (follows the scroll smoothly), read by the 3D scene
   const [active, setActive] = useState(0)
   const near = useInView(sectionRef, { rootMargin: '800px' })
+  const nearRef = useRef(false)
+  nearRef.current = near
   const count = processSteps.length
 
   useEffect(() => {
     // GSAP is loaded on demand so it isn't part of the main bundle
     let ctx
     let cancelled = false
+    let stop = () => {}
     loadScrollTrigger().then(({ gsap, ScrollTrigger }) => {
       if (cancelled || !sectionRef.current) return
+      const story = { value: 0, velocity: 0 }
+      let scrolled = 0 // where the scroll position says the story should be
+      let primed = false
+      let shown = -1
+
+      const show = () => {
+        if (story.value === shown) return
+        shown = story.value
+        progress.current = story.value
+        // the timeline fills up to each dot as its step reaches the halfway point
+        if (fillRef.current) {
+          const fill = Math.min(1, Math.max(0, (story.value * count - 0.5) / (count - 1)))
+          fillRef.current.style.transform = `scaleX(${fill})`
+        }
+        const step = Math.min(count - 1, Math.floor(story.value * count))
+        setActive((prev) => (prev === step ? prev : step))
+      }
+
+      const tick = (time, deltaTime) => {
+        if (!nearRef.current) {
+          // out of sight: no need to play the story, just be in the right place
+          story.value = scrolled
+          story.velocity = 0
+        } else if (story.value !== scrolled) {
+          glide(story, scrolled, Math.min(deltaTime / 1000, 0.1))
+          if (Math.abs(story.value - scrolled) < 1e-5) {
+            story.value = scrolled
+            story.velocity = 0
+          }
+        }
+        show()
+      }
+
       ctx = gsap.context(() => {
         triggerRef.current = ScrollTrigger.create({
           trigger: sectionRef.current,
@@ -81,22 +142,26 @@ const PinnedProcess = () => {
           invalidateOnRefresh: true,
           refreshPriority: 1, // measured after the pinned Services section above it
           onUpdate: (self) => {
-            progress.current = self.progress
-            // the timeline fills up to each dot as its step reaches the halfway point
-            if (fillRef.current) {
-              const fill = Math.min(1, Math.max(0, (self.progress * count - 0.5) / (count - 1)))
-              fillRef.current.style.transform = `scaleX(${fill})`
+            scrolled = self.progress
+          },
+          onRefresh: (self) => {
+            scrolled = self.progress
+            if (!primed) {
+              // first measurement (page load): start where the page already is
+              primed = true
+              story.value = scrolled
             }
-            const step = Math.min(count - 1, Math.floor(self.progress * count))
-            setActive((prev) => (prev === step ? prev : step))
           },
         })
       }, sectionRef)
+      gsap.ticker.add(tick)
+      stop = () => gsap.ticker.remove(tick)
       ScrollTrigger.sort()
       ScrollTrigger.refresh()
     })
     return () => {
       cancelled = true
+      stop()
       ctx?.revert()
       triggerRef.current = null
     }
@@ -162,7 +227,7 @@ const PinnedProcess = () => {
       <div className="absolute inset-x-0 bottom-5 z-10 px-2 sm:px-6">
         <ol className="relative mx-auto flex max-w-3xl justify-between">
           <span className="absolute left-10 right-10 top-[0.6rem] h-px bg-white/15 sm:left-16 sm:right-16" aria-hidden="true">
-            <span ref={fillRef} className="block h-px origin-left bg-gold transition-transform duration-300 ease-out" style={{ transform: 'scaleX(0)' }} />
+            <span ref={fillRef} className="block h-px origin-left bg-gold" style={{ transform: 'scaleX(0)' }} />
           </span>
           {processSteps.map((item, index) => {
             const reached = index <= active
