@@ -11,14 +11,15 @@ import GoogleReviewsSection from '../sections/GoogleReviewsSection'
 import Lightbox from '../components/ui/Lightbox'
 
 const Home = () => {
-  const [lightboxImage, setLightboxImage] = useState(null)
+  // the photo open in the viewer, and (optionally) the set it belongs to, e.g. one artist's work
+  const [lightbox, setLightbox] = useState({ image: null, collection: null })
 
-  const handleImageClick = (tattoo) => {
-    setLightboxImage(tattoo)
+  const handleImageClick = (tattoo, collection = null) => {
+    setLightbox({ image: tattoo, collection })
   }
 
   const closeLightbox = () => {
-    setLightboxImage(null)
+    setLightbox({ image: null, collection: null })
   }
 
   return (
@@ -28,11 +29,11 @@ const Home = () => {
       <ProcessSection />
       <HygieneSectionPreview />
       <TattooWorksSectionPreview onImageClick={handleImageClick} />
-      <ArtistsSection />
+      <ArtistsSection onImageClick={handleImageClick} />
       <GoogleReviewsSection />
       <GetInTouchSectionPreview />
       <AboutSectionPreview />
-      <Lightbox image={lightboxImage} onClose={closeLightbox} />
+      <Lightbox image={lightbox.image} collection={lightbox.collection} onClose={closeLightbox} />
     </div>
   )
 }

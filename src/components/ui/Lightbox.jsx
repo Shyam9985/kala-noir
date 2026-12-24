@@ -15,8 +15,11 @@ const roundButton =
  * The photo sits in the same thin gold frame as on the gallery wall. Arrows, the arrow
  * keys or a swipe move through the other pieces of the same style; Esc or a click on
  * the dark background closes it.
+ *
+ * `collection` - optional `{ title, tattoos }` to step through instead of the style,
+ *                e.g. all the work of one artist
  */
-const Lightbox = ({ image, onClose }) => {
+const Lightbox = ({ image, onClose, collection = null }) => {
   const [current, setCurrent] = useState(image)
   const [loaded, setLoaded] = useState(false)
   const closeButton = useRef(null)
@@ -31,9 +34,10 @@ const Lightbox = ({ image, onClose }) => {
   // the other pieces of the same style, to step through
   const group = useMemo(() => {
     if (!current) return { title: '', tattoos: [] }
+    if (collection?.tattoos?.some((tattoo) => tattoo.id === current.id)) return collection
     const category = tattoosData.categories.find((item) => item.tattoos?.some((tattoo) => tattoo.id === current.id))
     return { title: category?.title || '', tattoos: category?.tattoos || [current] }
-  }, [current])
+  }, [current, collection])
   const position = group.tattoos.findIndex((tattoo) => tattoo.id === current?.id)
   const several = group.tattoos.length > 1
 

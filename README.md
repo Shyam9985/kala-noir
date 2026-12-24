@@ -59,7 +59,7 @@ kalanoir/
 │           └── tattoos/        # Gallery images, one folder per category
 ├── src/
 │   ├── components/
-│   │   ├── cards/              # ArtistCard, GalleryCard, ServiceCard
+│   │   ├── cards/              # ArtistPortrait, GalleryCard, ServiceCard
 │   │   ├── layout/             # Navbar, Footer
 │   │   └── ui/                 # Button, Lightbox, Toast, SectionHeader, animations
 │   ├── config/                 # Site content and theme (see below)
