@@ -1,76 +1,179 @@
-import React, { Suspense, lazy, useEffect, useState } from 'react'
-import use3DSupport from '../../hooks/use3DSupport'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import tattoosData from '../../config/tattoos.json'
 
-// three.js + the arm model are only downloaded when someone opens the preview
-const ArmPreviewModal = lazy(() => import('./ArmPreviewModal'))
+const Arrow = ({ flip = false }) => (
+  <svg viewBox="0 0 24 24" className={`h-5 w-5 ${flip ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+    <path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+)
 
+const roundButton =
+  'glass flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-light transition-colors duration-300 hover:border-gold hover:text-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-gold'
+
+/**
+ * Full-screen view of one tattoo photo (opened by clicking a print in the gallery).
+ * The photo sits in the same thin gold frame as on the gallery wall. Arrows, the arrow
+ * keys or a swipe move through the other pieces of the same style; Esc or a click on
+ * the dark background closes it.
+ */
 const Lightbox = ({ image, onClose }) => {
-  const { webgl } = use3DSupport()
-  const [showArm, setShowArm] = useState(false)
+  const [current, setCurrent] = useState(image)
+  const [loaded, setLoaded] = useState(false)
+  const closeButton = useRef(null)
+  const swipe = useRef(null)
 
-  // a new image always opens as a normal photo first
+  // show the image that was clicked
   useEffect(() => {
-    setShowArm(false)
+    setCurrent(image)
+    setLoaded(false)
   }, [image])
 
-  if (!image) return null
+  // the other pieces of the same style, to step through
+  const group = useMemo(() => {
+    if (!current) return { title: '', tattoos: [] }
+    const category = tattoosData.categories.find((item) => item.tattoos?.some((tattoo) => tattoo.id === current.id))
+    return { title: category?.title || '', tattoos: category?.tattoos || [current] }
+  }, [current])
+  const position = group.tattoos.findIndex((tattoo) => tattoo.id === current?.id)
+  const several = group.tattoos.length > 1
+
+  const step = useCallback(
+    (by) => {
+      if (group.tattoos.length < 2 || position < 0) return
+      setLoaded(false)
+      setCurrent(group.tattoos[(position + by + group.tattoos.length) % group.tattoos.length])
+    },
+    [group, position]
+  )
+
+  const open = Boolean(image)
+  useEffect(() => {
+    if (!open) return undefined
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose()
+      else if (e.key === 'ArrowRight') step(1)
+      else if (e.key === 'ArrowLeft') step(-1)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open, onClose, step])
+
+  // the page behind must not scroll while the viewer is open
+  useEffect(() => {
+    if (!open) return undefined
+    const before = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    closeButton.current?.focus()
+    return () => {
+      document.body.style.overflow = before
+    }
+  }, [open])
+
+  if (!image || !current) return null
+
+  const pad = (n) => String(n).padStart(2, '0')
+  const keep = (e) => e.stopPropagation() // clicks on the content do not close the viewer
 
   return (
-    <>
-      <div
-        className="fixed inset-0 z-50 bg-black bg-opacity-95 flex items-center justify-center p-4"
-        onClick={onClose}
-      >
-        <div className="relative w-[95vw] h-[95vh] flex flex-col">
-          <button
-            onClick={onClose}
-            className="absolute -top-2 -right-2 z-10 bg-black text-light text-3xl font-bold min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full border-2 border-gold hover:bg-gold hover:text-black transition-all duration-300"
-            aria-label="Close"
-          >
-            ×
-          </button>
-          <div className="bg-darker rounded-card p-4 md:p-6 flex flex-col h-full">
-            <div className="flex-1 flex items-center justify-center overflow-hidden mb-4">
-              <img
-                src={image.image}
-                alt={image.name}
-                className="max-w-full max-h-full w-auto h-auto object-contain rounded-card"
-                onClick={(e) => e.stopPropagation()}
-              />
-            </div>
-            <div className="text-center flex-shrink-0" onClick={(e) => e.stopPropagation()}>
-              <h3 className="text-xl md:text-2xl font-heading font-semibold text-light mb-2">
-                {image.name}
-              </h3>
-              <p className="text-gold font-body text-sm md:text-base">
-                Artist: {image.artist}
-              </p>
-              {webgl && (
-                <button
-                  type="button"
-                  onClick={() => setShowArm(true)}
-                  className="glass mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-button border border-gold/60 px-5 font-body text-sm text-light hover:border-gold hover:text-gold transition-colors"
-                >
-                  <span aria-hidden="true">◎</span> Preview on Arm (3D)
-                </button>
-              )}
-            </div>
-          </div>
-        </div>
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${current.name}, full view`}
+      className="fixed inset-0 z-50 flex animate-fade-in flex-col bg-black/90 backdrop-blur-md"
+      onClick={onClose}
+    >
+      {/* top bar: where you are, and the close button */}
+      <div className="flex shrink-0 items-center justify-between px-4 pt-4 sm:px-8 sm:pt-6">
+        <p className="font-body text-xs uppercase tracking-[0.3em] text-light/55" onClick={keep}>
+          {group.title}
+          {several && position >= 0 && (
+            <span className="ml-3 text-gold">
+              {pad(position + 1)} / {pad(group.tattoos.length)}
+            </span>
+          )}
+        </p>
+        <button
+          ref={closeButton}
+          type="button"
+          onClick={(e) => {
+            keep(e)
+            onClose()
+          }}
+          className={roundButton}
+          aria-label="Close"
+        >
+          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
+          </svg>
+        </button>
       </div>
 
-      {showArm && (
-        <Suspense
-          fallback={
-            <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black font-body text-sm text-muted">
-              Loading 3D preview…
-            </div>
-          }
-        >
-          <ArmPreviewModal tattoo={image} onClose={() => setShowArm(false)} />
-        </Suspense>
-      )}
-    </>
+      {/* the photo */}
+      <div
+        className="relative flex min-h-0 flex-1 items-center justify-center px-3 py-4 sm:px-20 sm:py-6"
+        onTouchStart={(e) => {
+          swipe.current = e.touches[0].clientX
+        }}
+        onTouchEnd={(e) => {
+          if (swipe.current === null) return
+          const moved = e.changedTouches[0].clientX - swipe.current
+          swipe.current = null
+          if (Math.abs(moved) > 50) step(moved < 0 ? 1 : -1)
+        }}
+      >
+        <img
+          key={current.id}
+          src={current.image}
+          alt={current.name}
+          onLoad={() => setLoaded(true)}
+          onClick={keep}
+          draggable="false"
+          className={`max-h-full max-w-full rounded-card border border-gold/50 object-contain shadow-[0_30px_80px_rgba(0,0,0,0.85),0_0_40px_rgba(212,175,55,0.12)] transition-all duration-500 ease-out ${
+            loaded ? 'scale-100 opacity-100' : 'scale-95 opacity-0'
+          }`}
+        />
+
+        {several && (
+          <>
+            <button
+              type="button"
+              onClick={(e) => {
+                keep(e)
+                step(-1)
+              }}
+              className={`${roundButton} absolute left-2 top-1/2 -translate-y-1/2 sm:left-6`}
+              aria-label="Previous tattoo"
+            >
+              <Arrow flip />
+            </button>
+            <button
+              type="button"
+              onClick={(e) => {
+                keep(e)
+                step(1)
+              }}
+              className={`${roundButton} absolute right-2 top-1/2 -translate-y-1/2 sm:right-6`}
+              aria-label="Next tattoo"
+            >
+              <Arrow />
+            </button>
+          </>
+        )}
+      </div>
+
+      {/* caption */}
+      <div className="shrink-0 px-4 pb-5 text-center sm:pb-7">
+        <div className="mx-auto mb-3 flex items-center justify-center gap-3" aria-hidden="true">
+          <span className="h-px w-10 bg-gradient-to-r from-transparent to-gold/70" />
+          <span className="h-1.5 w-1.5 rotate-45 bg-gold" />
+          <span className="h-px w-10 bg-gradient-to-l from-transparent to-gold/70" />
+        </div>
+        <div className="inline-block" onClick={keep}>
+          <h3 className="font-heading text-xl font-semibold text-light md:text-2xl">{current.name}</h3>
+          {current.artist && <p className="mt-1 font-body text-sm text-gold md:text-base">Artist: {current.artist}</p>}
+        </div>
+      </div>
+    </div>
   )
 }
 

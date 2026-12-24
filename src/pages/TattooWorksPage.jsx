@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom'
 import ScrollSection from '../components/ui/ScrollSection'
 import AnimatedElement from '../components/ui/AnimatedElement'
 import SectionHeader from '../components/ui/SectionHeader'
-import TattooCard from '../components/cards/TattooCard'
+import GalleryCard from '../components/cards/GalleryCard'
+import CategoryPills from '../components/ui/CategoryPills'
 import Button from '../components/ui/Button'
 import Lightbox from '../components/ui/Lightbox'
 import tattoosData from '../config/tattoos.json'
@@ -51,41 +52,24 @@ const TattooWorksPage = () => {
 
             {/* Filter Buttons */}
             <AnimatedElement animation="fadeIn" delay={0.2}>
-              <div className="flex flex-wrap justify-center gap-3 mb-12">
-                {tattoosData.categories.map((category, index) => (
-                  <AnimatedElement
-                    key={category.id}
-                    animation="scaleIn"
-                    delay={0.3 + (index * 0.05)}
-                  >
-                    <button
-                      onClick={() => setSelectedCategory(category.id)}
-                      className={`min-h-[44px] px-4 md:px-6 py-2 rounded-button font-body text-sm md:text-base transition-all duration-300 hover-scale ${
-                        selectedCategory === category.id
-                          ? 'bg-gold text-black hover-glow shadow-lg shadow-gold/30'
-                          : 'bg-darker text-muted hover:text-light border border-darker hover:border-gold'
-                      }`}
-                    >
-                      {category.title}
-                    </button>
-                  </AnimatedElement>
-                ))}
-              </div>
+              <CategoryPills
+                categories={tattoosData.categories}
+                selected={selectedCategory}
+                onSelect={setSelectedCategory}
+                className="mb-12"
+              />
             </AnimatedElement>
 
-            {/* Tattoo Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-12">
+            {/* Tattoo Grid: the same framed prints as the gallery wall on the home page */}
+            <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6 mb-12">
               {displayedTattoos.map((tattoo, index) => (
-                <AnimatedElement 
+                <AnimatedElement
                   key={tattoo.id}
-                  animation="fadeInScale" 
+                  animation="fadeInScale"
                   delay={0.3 + (index % 4) * 0.1}
-                  className="hover-lift"
+                  className="aspect-[4/5]"
                 >
-                  <TattooCard 
-                    tattoo={tattoo}
-                    onImageClick={handleImageClick}
-                  />
+                  <GalleryCard tattoo={tattoo} onOpen={handleImageClick} />
                 </AnimatedElement>
               ))}
             </div>

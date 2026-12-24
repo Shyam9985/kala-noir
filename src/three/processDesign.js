@@ -1,4 +1,4 @@
-import { rankFilter } from './textures'
+import { rankFilter } from './imageFilters'
 
 /**
  * Artwork for the "Our Process" story. Everything is derived from one real photo of a
