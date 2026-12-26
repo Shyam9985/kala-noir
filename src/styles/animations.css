@@ -426,3 +426,15 @@
     transform: scaleX(1);
   }
 }
+
+/* About: a band of light crossing the studio's name, then a rest before the next pass.
+   The first background layer is the band; the second is the letters' own colour. */
+@keyframes nameSweep {
+  0% {
+    background-position: 100% 0, 0 0;
+  }
+  22%,
+  100% {
+    background-position: 0% 0, 0 0;
+  }
+}
