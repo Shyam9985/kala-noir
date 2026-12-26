@@ -106,7 +106,7 @@ const StudioCard = ({ className = '' }) => {
               <span className="mt-[4%] block font-heading text-[26px] font-bold tracking-[0.14em] sm:text-[38px]" style={FOIL}>
                 {business.name}
               </span>
-              <span className="mt-1 block px-4 font-body text-[9px] uppercase tracking-[0.2em] text-light/70 sm:mt-2 sm:text-[13px]">{business.tagline}</span>
+              <span className="mt-1 block px-4 font-body text-[9px] uppercase tracking-[0.2em] text-light/70 min-[360px]:text-[10px] min-[360px]:tracking-[0.16em] sm:mt-2 sm:text-[13px] sm:tracking-[0.2em]">{business.tagline}</span>
               <Sheen />
             </span>
 

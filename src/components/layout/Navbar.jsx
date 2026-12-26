@@ -63,6 +63,14 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [isHomePage, updateActiveSection])
 
+  // the full row of links takes over from 1024px: a menu left open below that must not stay open above it
+  useEffect(() => {
+    const wide = window.matchMedia('(min-width: 1024px)')
+    const close = () => wide.matches && setIsOpen(false)
+    wide.addEventListener('change', close)
+    return () => wide.removeEventListener('change', close)
+  }, [])
+
   const handleNavClick = (e, link) => {
     e.preventDefault()
     setIsOpen(false)
@@ -106,12 +114,14 @@ const Navbar = () => {
 
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-      isScrolled
-        ? 'bg-black/95 backdrop-blur-sm border-b border-darker shadow-lg'
-        : 'bg-black/95 md:bg-transparent'
+      isOpen
+        ? 'bg-black border-b border-darker shadow-lg'
+        : isScrolled
+          ? 'bg-black/95 backdrop-blur-sm border-b border-darker shadow-lg'
+          : 'bg-black/95 lg:bg-transparent'
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 md:h-20">
+        <div className="flex items-center justify-between h-16 lg:h-20">
           <Link
             to="/#home"
             onClick={(e) => {
@@ -127,22 +137,22 @@ const Navbar = () => {
             className="flex-shrink-0 flex items-center gap-3 cursor-pointer transition-all duration-300 hover:opacity-90"
             aria-label="Kalanoir - Home"
           >
-            <div className="flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-full bg-dark border border-white/20 overflow-hidden shrink-0">
+            <div className="flex items-center justify-center w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-dark border border-white/20 overflow-hidden shrink-0">
               <img src="/assets/logo.png" alt="" className="w-full h-full object-cover" />
             </div>
-            <span className="text-lg md:text-xl font-heading font-bold text-light transition-colors duration-300 hover:text-gold">
+            <span className="text-lg lg:text-xl font-heading font-bold text-light transition-colors duration-300 hover:text-gold">
               KALANOIR
             </span>
           </Link>
 
-          <div className="hidden md:flex items-center space-x-1 lg:space-x-2">
+          <div className="hidden lg:flex items-center space-x-1 xl:space-x-2">
             {navLinks.map((link) =>
               useHashBehavior(link) ? (
                 <a
                   key={link.id}
                   href={getLinkPath(link)}
                   onClick={(e) => handleNavClick(e, link)}
-                  className={`px-3 lg:px-4 py-2 text-sm lg:text-base font-body transition-all duration-300 cursor-pointer relative ${
+                  className={`whitespace-nowrap px-3 xl:px-4 py-2 text-sm xl:text-base font-body transition-all duration-300 cursor-pointer relative ${
                     isLinkActive(link)
                       ? 'text-gold border-b-2 border-gold'
                       : 'text-muted hover:text-light hover:scale-105'
@@ -155,7 +165,7 @@ const Navbar = () => {
                   key={link.id}
                   to={link.path}
                   onClick={() => setIsOpen(false)}
-                  className={`px-3 lg:px-4 py-2 text-sm lg:text-base font-body transition-all duration-300 cursor-pointer relative ${
+                  className={`whitespace-nowrap px-3 xl:px-4 py-2 text-sm xl:text-base font-body transition-all duration-300 cursor-pointer relative ${
                     isLinkActive(link)
                       ? 'text-gold border-b-2 border-gold'
                       : 'text-muted hover:text-light hover:scale-105'
@@ -169,8 +179,10 @@ const Navbar = () => {
 
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden text-light focus:outline-none focus:ring-2 focus:ring-gold rounded p-2 min-h-[44px] min-w-[44px] flex items-center justify-center"
+            className="lg:hidden text-light focus:outline-none focus:ring-2 focus:ring-gold rounded p-2 min-h-[44px] min-w-[44px] flex items-center justify-center"
             aria-label="Toggle menu"
+            aria-expanded={isOpen}
+            aria-controls="site-menu"
           >
             <div className="w-6 h-6 flex flex-col justify-center space-y-1.5">
               <span className={`block h-0.5 w-6 bg-light transition-all duration-300 ${isOpen ? 'rotate-45 translate-y-2' : ''}`} />
@@ -180,37 +192,41 @@ const Navbar = () => {
           </button>
         </div>
 
+        {/* the menu opens to the height of its links; on a short screen it stops at the bottom edge and scrolls */}
         <div
-          className={`md:hidden overflow-hidden transition-all duration-300 ${
-            isOpen ? 'max-h-96 opacity-100 bg-black/98 -mx-4 px-4 mt-2 rounded-b-lg' : 'max-h-0 opacity-0'
+          id="site-menu"
+          className={`lg:hidden grid transition-[grid-template-rows,opacity,visibility] duration-300 ${
+            isOpen ? 'visible grid-rows-[1fr] opacity-100' : 'invisible grid-rows-[0fr] opacity-0'
           }`}
         >
-          <div className="py-4 space-y-2">
-            {navLinks.map((link) =>
-              useHashBehavior(link) ? (
-                <a
-                  key={link.id}
-                  href={getLinkPath(link)}
-                  onClick={(e) => handleNavClick(e, link)}
-                  className={`block px-4 py-3 text-base font-body transition-colors duration-300 rounded cursor-pointer ${
-                    isLinkActive(link) ? 'text-gold bg-darker' : 'text-muted hover:text-light hover:bg-darker'
-                  }`}
-                >
-                  {link.label}
-                </a>
-              ) : (
-                <Link
-                  key={link.id}
-                  to={link.path}
-                  onClick={() => setIsOpen(false)}
-                  className={`block px-4 py-3 text-base font-body transition-colors duration-300 rounded cursor-pointer ${
-                    isLinkActive(link) ? 'text-gold bg-darker' : 'text-muted hover:text-light hover:bg-darker'
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              )
-            )}
+          <div className="min-h-0 overflow-hidden">
+            <div className="max-h-[calc(100vh-4rem)] space-y-2 overflow-y-auto overscroll-contain py-4 supports-[height:100dvh]:max-h-[calc(100dvh-4rem)]">
+              {navLinks.map((link) =>
+                useHashBehavior(link) ? (
+                  <a
+                    key={link.id}
+                    href={getLinkPath(link)}
+                    onClick={(e) => handleNavClick(e, link)}
+                    className={`block px-4 py-3 text-base font-body transition-colors duration-300 rounded cursor-pointer ${
+                      isLinkActive(link) ? 'text-gold bg-darker' : 'text-muted hover:text-light hover:bg-darker'
+                    }`}
+                  >
+                    {link.label}
+                  </a>
+                ) : (
+                  <Link
+                    key={link.id}
+                    to={link.path}
+                    onClick={() => setIsOpen(false)}
+                    className={`block px-4 py-3 text-base font-body transition-colors duration-300 rounded cursor-pointer ${
+                      isLinkActive(link) ? 'text-gold bg-darker' : 'text-muted hover:text-light hover:bg-darker'
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                )
+              )}
+            </div>
           </div>
         </div>
       </div>

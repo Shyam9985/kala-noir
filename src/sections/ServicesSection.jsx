@@ -5,6 +5,7 @@ import SectionHeader from '../components/ui/SectionHeader'
 import ServiceCard from '../components/cards/ServiceCard'
 import use3DSupport from '../hooks/use3DSupport'
 import useInView from '../hooks/useInView'
+import useStageRoom from '../hooks/useStageRoom'
 import loadScrollTrigger from '../utils/loadScrollTrigger'
 import { services } from '../config/services'
 
@@ -17,7 +18,7 @@ const smoothstep = (a, b, x) => {
   return t * t * (3 - 2 * t)
 }
 
-/** Plain version: reduced motion, low-power devices, no WebGL */
+/** Plain version: reduced motion, low-power devices, no WebGL, or a screen too short for the pinned stage */
 const StaticServices = () => (
   <ScrollSection id="services" className="py-section px-4 sm:px-6 lg:px-8">
     <div className="max-w-7xl mx-auto">
@@ -137,7 +138,7 @@ const PinnedServices = () => {
     <section
       id="services"
       ref={sectionRef}
-      className="relative h-[100svh] min-h-[600px] overflow-hidden bg-black"
+      className="relative h-[100svh] min-h-[520px] overflow-hidden bg-black md:min-h-[560px]"
       style={{ scrollMarginTop: 0 }}
     >
       {/* 3D stage: right side on desktop, middle band on mobile */}
@@ -150,13 +151,16 @@ const PinnedServices = () => {
       </div>
 
       {/* Desktop: heading and the list of services, revealed one by one */}
-      <div className="relative z-10 hidden h-full items-center px-6 pt-16 md:flex lg:px-8">
+      {/* on a short window (a small laptop inside its browser bars) the list tightens up so all of it still fits */}
+      <div className="relative z-10 hidden h-full items-center px-6 pt-20 md:flex lg:px-8">
         <div className="mx-auto w-full max-w-7xl">
           <div className="max-w-sm lg:max-w-md">
             <p className="font-body text-xs uppercase tracking-[0.35em] text-gold">What We Offer</p>
-            <h2 className="mt-3 font-heading text-4xl font-bold text-light lg:text-5xl">Our Services</h2>
+            <h2 className="mt-3 font-heading text-4xl font-bold text-light lg:text-5xl [@media(max-height:700px)]:mt-2 [@media(max-height:700px)]:text-4xl">
+              Our Services
+            </h2>
 
-            <ol className="mt-8">
+            <ol className="mt-8 [@media(max-height:700px)]:mt-5">
               {services.map((service, index) => {
                 const isActive = index === active
                 const revealed = index <= active
@@ -166,7 +170,7 @@ const PinnedServices = () => {
                       type="button"
                       onClick={() => goTo(index)}
                       aria-current={isActive ? 'true' : undefined}
-                      className="group flex w-full items-baseline gap-4 rounded-card py-2 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                      className="group flex w-full items-baseline gap-4 rounded-card py-2 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-gold [@media(max-height:700px)]:py-1.5"
                     >
                       <span
                         className={`w-7 shrink-0 font-heading text-sm font-bold tabular-nums transition-colors duration-500 ${
@@ -178,7 +182,9 @@ const PinnedServices = () => {
                       <span className="flex-1">
                         <span
                           className={`block origin-left font-heading font-semibold transition-all duration-700 ease-out ${
-                            isActive ? 'text-2xl text-light lg:text-3xl' : 'text-lg text-light/40 group-hover:text-light/70'
+                            isActive
+                              ? 'text-2xl text-light lg:text-3xl [@media(max-height:700px)]:text-2xl'
+                              : 'text-lg text-light/40 group-hover:text-light/70 [@media(max-height:700px)]:text-base'
                           } ${revealed ? 'translate-y-0 opacity-100 blur-0' : 'translate-y-3 opacity-0 blur-sm'}`}
                         >
                           {service.title}
@@ -199,7 +205,7 @@ const PinnedServices = () => {
               })}
             </ol>
 
-            <div className="mt-8 flex items-center gap-4">
+            <div className="mt-8 flex items-center gap-4 [@media(max-height:700px)]:mt-5">
               <span className="font-heading text-sm tabular-nums text-light/60">
                 <span className="text-gold">{pad(active + 1)}</span> / {pad(COUNT)}
               </span>
@@ -209,7 +215,7 @@ const PinnedServices = () => {
                   style={{ width: `${((active + 1) / COUNT) * 100}%` }}
                 />
               </span>
-              <span className="font-body text-[0.65rem] uppercase tracking-[0.3em] text-light/40">Scroll</span>
+              <span className="font-body text-[0.7rem] uppercase tracking-[0.3em] text-light/40">Scroll</span>
             </div>
           </div>
         </div>
@@ -217,7 +223,7 @@ const PinnedServices = () => {
 
       {/* Mobile: heading on top, the current service below the stage */}
       <div className="pointer-events-none absolute inset-x-0 top-20 z-10 px-5 text-center md:hidden">
-        <p className="font-body text-[0.65rem] uppercase tracking-[0.35em] text-gold">What We Offer</p>
+        <p className="font-body text-[0.7rem] uppercase tracking-[0.35em] text-gold">What We Offer</p>
         <h2 className="mt-1 font-heading text-2xl font-bold text-light">Our Services</h2>
       </div>
       <div className="absolute inset-x-0 bottom-0 z-10 h-[12.5rem] px-5 md:hidden">
@@ -238,7 +244,7 @@ const PinnedServices = () => {
             </div>
           ))}
         </div>
-        <div className="flex justify-center gap-1">
+        <div className="flex justify-center">
           {services.map((service, index) => (
             <button
               key={service.id}
@@ -246,7 +252,7 @@ const PinnedServices = () => {
               onClick={() => goTo(index)}
               aria-label={service.title}
               aria-current={index === active ? 'true' : undefined}
-              className="flex h-8 items-center px-1 focus:outline-none"
+              className="flex h-11 items-center px-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               <span className={`block h-0.5 rounded-full transition-all duration-500 ${index === active ? 'w-8 bg-gold' : index < active ? 'w-4 bg-gold/50' : 'w-4 bg-white/20'}`} />
             </button>
@@ -259,7 +265,8 @@ const PinnedServices = () => {
 
 const ServicesSection = () => {
   const { enabled, ready } = use3DSupport()
-  if (!ready || !enabled) return <StaticServices />
+  const room = useStageRoom()
+  if (!ready || !enabled || !room) return <StaticServices />
   return <PinnedServices />
 }
 

@@ -40,7 +40,7 @@ const GoogleReviewsSection = () => {
                 href={maps.directUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-7 inline-flex min-h-[48px] items-center gap-2.5 rounded-button border border-gold px-6 py-3 font-body font-medium text-gold transition-all duration-300 hover:bg-gold hover:text-black hover:shadow-glow focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                className="mt-7 inline-flex min-h-[48px] items-center gap-2.5 rounded-button border border-gold px-4 py-3 font-body text-sm font-medium text-gold min-[360px]:px-6 min-[360px]:text-base transition-all duration-300 hover:bg-gold hover:text-black hover:shadow-glow focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
               >
                 <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />

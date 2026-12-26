@@ -34,12 +34,13 @@ const GetInTouchSectionPreview = () => {
 
               <ContactShortcuts className="mt-9 justify-center lg:justify-start" />
 
-              <p className="mt-8 font-body text-sm tracking-wide text-light/45">
-                {workingHours.weekdays.display}
-                <span className="mx-2.5" aria-hidden="true">
+              {/* each set of hours stays in one piece: on a narrow phone the second drops to its own line */}
+              <p className="mt-8 flex flex-wrap items-center justify-center gap-x-2.5 font-body text-sm tracking-wide text-light/45 lg:justify-start">
+                <span className="whitespace-nowrap">{workingHours.weekdays.display}</span>
+                <span className="hidden min-[400px]:inline" aria-hidden="true">
                   &middot;
                 </span>
-                {workingHours.weekend.display}
+                <span className="whitespace-nowrap">{workingHours.weekend.display}</span>
               </p>
             </div>
 

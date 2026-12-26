@@ -64,7 +64,7 @@ const Arrow = ({ flip = false }) => (
 )
 
 const stepButton =
-  'glass flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-light transition-colors duration-300 hover:border-gold hover:text-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-gold'
+  'glass flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-light transition-colors duration-300 hover:border-gold hover:text-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-gold'
 
 const MOVE = 'duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none'
 

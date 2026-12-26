@@ -180,7 +180,7 @@ const ReviewDeck = ({ reviews, className = '' }) => {
       </div>
 
       {count > 1 && (
-        <div className="mt-7 flex items-center justify-center gap-5">
+        <div className="mt-7 flex items-center justify-center gap-4">
           <button type="button" onClick={() => step(-1)} className={roundButton} aria-label="Previous review">
             <Arrow flip />
           </button>
@@ -194,7 +194,7 @@ const ReviewDeck = ({ reviews, className = '' }) => {
                   onClick={() => show(index)}
                   aria-label={`Show review ${index + 1} of ${count}`}
                   aria-current={active}
-                  className="flex h-11 items-center px-1 focus:outline-none focus-visible:[&>span]:ring-2 focus-visible:[&>span]:ring-gold"
+                  className="flex h-11 items-center px-2 focus:outline-none focus-visible:[&>span]:ring-2 focus-visible:[&>span]:ring-gold"
                 >
                   <span className={`relative block h-2 overflow-hidden rounded-full transition-[width,background-color] duration-300 ${active ? 'w-8 bg-gold/30' : 'w-2 bg-light/20'}`}>
                     {/* the gold fill is the clock: when it is full the next review comes forward */}

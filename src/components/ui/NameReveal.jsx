@@ -16,7 +16,7 @@ const band = (colour) => `linear-gradient(100deg, transparent 44%, ${colour} 50%
 // the size is set on each half, so the distances the halves move scale with the letters
 const SIZE = 'text-[clamp(2.6rem,13vw,9.4rem)]'
 const LETTERS = 'block font-heading font-black leading-none tracking-[0.06em]'
-const MEANING = 'mt-2 block text-center font-body text-[9px] uppercase leading-relaxed tracking-[0.2em] text-light/65 sm:mt-3 sm:text-xs sm:tracking-[0.24em]'
+const MEANING = 'mt-2 block text-center font-body text-[10px] uppercase leading-relaxed tracking-[0.14em] text-light/65 sm:mt-3 sm:text-xs sm:tracking-[0.24em]'
 
 /**
  * The studio's name as its two halves: KALA in gold foil, NOIR in black with a gold edge,

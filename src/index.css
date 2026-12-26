@@ -54,6 +54,15 @@
 }
 
 @layer components {
+  /* Touch screens: a link that is only a line of text gets a finger-sized row to tap */
+  @media (pointer: coarse) {
+    .tap-row {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+    }
+  }
+
   /* Charcoal glassmorphism: #141414 at 60% with a soft blur */
   .glass {
     background-color: rgba(20, 20, 20, 0.6);
@@ -74,14 +83,28 @@
   }
 
   /* Process 3D stage: the forearm fades out before it reaches the heading and the step text */
+  /* The fixed distances keep the forearm clear of the heading (above) and of the step text and
+     timeline (below) on a short screen; on a tall one the percentages apply, as before. */
   .process-fade {
-    -webkit-mask-image: linear-gradient(to bottom, transparent 15%, black 22%, black 68%, transparent 75%);
-    mask-image: linear-gradient(to bottom, transparent 15%, black 22%, black 68%, transparent 75%);
+    --fade: linear-gradient(
+      to bottom,
+      transparent max(15%, 8.5rem),
+      black max(22%, 11.5rem),
+      black min(68%, calc(100% - 17.5rem)),
+      transparent min(75%, calc(100% - 14.5rem))
+    );
+    -webkit-mask-image: var(--fade);
+    mask-image: var(--fade);
   }
   @media (min-width: 1024px) {
     .process-fade {
-      -webkit-mask-image: linear-gradient(to bottom, transparent 19%, black 24%, black 84%, transparent 90%);
-      mask-image: linear-gradient(to bottom, transparent 19%, black 24%, black 84%, transparent 90%);
+      --fade: linear-gradient(
+        to bottom,
+        transparent max(19%, 10.5rem),
+        black max(24%, 13.5rem),
+        black min(84%, calc(100% - 9rem)),
+        transparent min(90%, calc(100% - 6rem))
+      );
     }
   }
 }

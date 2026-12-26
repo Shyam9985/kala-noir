@@ -3,6 +3,7 @@ import SectionHeader from '../components/ui/SectionHeader'
 import AnimatedElement from '../components/ui/AnimatedElement'
 import use3DSupport from '../hooks/use3DSupport'
 import useInView from '../hooks/useInView'
+import useStageRoom from '../hooks/useStageRoom'
 import loadScrollTrigger from '../utils/loadScrollTrigger'
 
 const ProcessScene = lazy(() => import('../three/ProcessScene'))
@@ -55,7 +56,7 @@ function glide(state, target, dt) {
   state.value = next
 }
 
-/** Plain version: reduced motion, low-power devices, no WebGL */
+/** Plain version: reduced motion, low-power devices, no WebGL, or a screen too short for the pinned stage */
 const StaticProcess = () => (
   <section id="process" className="py-section px-4 sm:px-6 lg:px-8">
     <div className="max-w-6xl mx-auto">
@@ -178,7 +179,7 @@ const PinnedProcess = () => {
     index === active ? 'translate-y-0 opacity-100' : index < active ? '-translate-y-4 opacity-0' : 'translate-y-4 opacity-0'
 
   return (
-    <section id="process" ref={sectionRef} className="relative h-[100svh] min-h-[600px] overflow-hidden bg-black">
+    <section id="process" ref={sectionRef} className="relative h-[100svh] min-h-[520px] overflow-hidden bg-black md:min-h-[560px]">
       {/* 3D stage, full width, faded out towards the top and bottom */}
       <div className="process-fade absolute inset-0">
         {near && (
@@ -189,7 +190,7 @@ const PinnedProcess = () => {
       </div>
 
       <div className="pointer-events-none absolute inset-x-0 top-20 z-10 px-5 text-center md:top-24">
-        <p className="font-body text-[0.65rem] uppercase tracking-[0.35em] text-gold md:text-xs">How It Works</p>
+        <p className="font-body text-[0.7rem] uppercase tracking-[0.35em] text-gold md:text-xs">How It Works</p>
         <h2 className="mt-1 font-heading text-2xl font-bold text-light md:mt-2 md:text-4xl lg:text-5xl">Our Process</h2>
       </div>
 
@@ -275,7 +276,8 @@ const PinnedProcess = () => {
 
 const ProcessSection = () => {
   const { enabled, ready } = use3DSupport()
-  if (!ready || !enabled) return <StaticProcess />
+  const room = useStageRoom()
+  if (!ready || !enabled || !room) return <StaticProcess />
   return <PinnedProcess />
 }
 
